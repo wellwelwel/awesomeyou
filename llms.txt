@@ -62,14 +62,6 @@ Iniciativa que lista projetos open source incríveis criados e mantidos por dese
 👤 Ciro Spaciari
 🔖 Linguagem de Programação
 ---
-🆔 CEP Promise
-🐙 BrasilAPI/cep-promise
-🇧🇷 ✓
-👤 Filipe Deschamps e Luciano Pellacani
-🔖 Ferramentas
-💻 JavaScript
-✍️ Filipe Deschamps
----
 🆔 Corcel
 🐙 corcel/corcel
 🇧🇷 ✓
@@ -246,13 +238,6 @@ Iniciativa que lista projetos open source incríveis criados e mantidos por dese
 🔖 Testes e Ferramentas
 💻 Python
 ✍️ Andrews Medina
----
-🆔 Syki
-🐙 ZaqueuCavalcante/syki
-🇧🇷 ✓
-🔖 API e Backend
-💻 C#
-✍️ Zaqueu Cavalcante
 ---
 🆔 tabnews.com.br
 🐙 filipedeschamps/tabnews.com.br
