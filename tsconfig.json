@@ -3,6 +3,7 @@
   "compilerOptions": {
     "target": "ESNext",
     "lib": ["ESNext", "DOM"],
+    "types": ["node", "webpack-env"],
     "moduleResolution": "bundler",
     "module": "ESNext",
     "jsx": "preserve",

@@ -11,7 +11,6 @@ import {
   Calculator,
   Code,
   CopyX,
-  Github,
   GraduationCap,
   Home,
   List,
@@ -21,6 +20,7 @@ import {
   UsersRound,
 } from 'lucide-react';
 import { Toaster } from 'sonner';
+import { Github } from '@site/src/components/Github';
 import { SafeLink } from '@site/src/components/SafeLink';
 
 const Navbar = (): ReactNode => {

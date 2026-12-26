@@ -24,7 +24,6 @@ import {
   Dna,
   ExternalLink,
   Gamepad2,
-  Github,
   HeartHandshake,
   Rocket,
   Scale,
@@ -33,6 +32,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { Github } from '@site/src/components/Github';
 import { Name } from '@site/src/components/Name';
 import { SafeLink } from '@site/src/components/SafeLink';
 import { ScoreIcon } from '@site/src/components/ScoreIcon';

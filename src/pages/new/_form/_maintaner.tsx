@@ -8,8 +8,9 @@ import type { RawProject } from '@site/src/@types/projects';
 import type { ChangeEvent, FC } from 'react';
 import { startTransition, useCallback, useContext, useEffect } from 'react';
 import { createLRU } from 'lru.min';
-import { CircleAlert, Github, User } from 'lucide-react';
+import { CircleAlert, User } from 'lucide-react';
 import { toast } from 'sonner';
+import { Github } from '@site/src/components/Github';
 import { Context } from '@site/src/contexts/New';
 
 const LRU = createLRU<string, boolean>({ max: 100 });

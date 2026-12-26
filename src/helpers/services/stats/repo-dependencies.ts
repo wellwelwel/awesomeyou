@@ -22,9 +22,9 @@ export const getRepoDepsManually = async (
       const currentLine = lines[line].trim();
 
       if (!/^[\d,]+$/.test(currentLine)) continue;
-      if (
-        !(line + 1 < lines.length && lines[line + 1].trim() === 'Repositories')
-      )
+      if (!(
+        line + 1 < lines.length && lines[line + 1].trim() === 'Repositories'
+      ))
         continue;
 
       const downloads = Number(currentLine.replace(/,/g, '')) || 0;

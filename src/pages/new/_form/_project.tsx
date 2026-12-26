@@ -15,7 +15,6 @@ import {
   CircleAlert,
   CircleHelp,
   Code,
-  Github,
   IdCard,
   LetterText,
   MessageCircleHeart,
@@ -24,6 +23,7 @@ import {
   SquareDashedMousePointer,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { Github } from '@site/src/components/Github';
 import { categories } from '@site/src/configs/categories';
 import { languages } from '@site/src/configs/languages';
 import { Context } from '@site/src/contexts/New';

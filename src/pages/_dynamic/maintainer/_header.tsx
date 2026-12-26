@@ -5,8 +5,9 @@
 
 import type { FC } from 'react';
 import { useContext } from 'react';
-import { Fingerprint, Github, MapPin, Network, Quote } from 'lucide-react';
+import { Fingerprint, MapPin, Network, Quote } from 'lucide-react';
 import { toast } from 'sonner';
+import { Github } from '@site/src/components/Github';
 import { Name } from '@site/src/components/Name';
 import { normalizeURL, SafeLink } from '@site/src/components/SafeLink';
 import { Context } from '@site/src/contexts/Maintainer';
