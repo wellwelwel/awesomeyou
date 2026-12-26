@@ -12,6 +12,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname } from 'node:path';
 import { listFiles } from 'poku';
+import { filterPublished } from '@site/tools/helpers/published-projects.mjs';
 
 const require = createRequire(import.meta.url);
 const { extractRepository } = require('@site/src/helpers/extract-repository');
@@ -40,6 +41,10 @@ const parsedContents = filesContent.map(({ file, projects }) => ({
 }));
 
 for (const { maintainer, projects: rawProjects } of parsedContents) {
+  const publishedProjects = await filterPublished(rawProjects.projects);
+
+  if (publishedProjects.length === 0) continue;
+
   const maintanerInfos: MaintainerInfo = JSON.parse(
     await readFile(
       `static/assets/json/maintainers/${maintainer}/infos.json`,
@@ -55,7 +60,7 @@ for (const { maintainer, projects: rawProjects } of parsedContents) {
     });
   }
 
-  for (const project of rawProjects.projects) {
+  for (const project of publishedProjects) {
     if (!project.madeInBrazil) continue;
 
     const repositoryData = extractRepository(project.repository);

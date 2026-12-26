@@ -40,6 +40,11 @@ const langMap: Record<string, string> = {
   december: 'Dezembro',
 };
 
+const knownActivities = new Set(Object.values(langMap));
+
+export const isKnownActivity = (activity: string): boolean =>
+  knownActivities.has(activity) || /( \d{4}| semanas atrás)$/.test(activity);
+
 const getManually = async (
   organization: string,
   repository: string

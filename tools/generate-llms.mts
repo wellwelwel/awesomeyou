@@ -17,6 +17,7 @@ import { createRequire } from 'node:module';
 import { dirname } from 'node:path';
 import { commentMark } from 'comment-mark';
 import { listFiles } from 'poku';
+import { filterPublished } from '@site/tools/helpers/published-projects.mjs';
 
 const require = createRequire(import.meta.url);
 const { extractRepository } = require('@site/src/helpers/extract-repository');
@@ -39,6 +40,10 @@ const maintainersByUsername = new Set<string>();
 
 for (const file of files) {
   const rawProject: RawProject = JSON.parse(await readFile(file, 'utf8'));
+  const publishedProjects = await filterPublished(rawProject.projects);
+
+  if (publishedProjects.length === 0) continue;
+
   const username = dirname(file).split('/').pop()!;
   const base = `./static/assets/json/maintainers/${username}`;
   const filePath = await readFile(`${base}/infos.json`, 'utf8');
@@ -47,7 +52,7 @@ for (const file of files) {
   maintainers.push({
     name: maintainer.name.trim().split(' ').slice(0, 2).join(' '),
     username,
-    projects: rawProject.projects,
+    projects: publishedProjects,
   });
 }
 

@@ -5,15 +5,30 @@
 
 import '@site/src/css/pages/maintainers.scss';
 
+import type { ProjectOptions, RawProject } from '@site/src/@types/projects';
 import type { MaintainerOptions } from './_maintainer';
 import React, { memo, startTransition, useEffect, useState } from 'react';
 import Layout from '@theme/Layout';
 import { Heart, Search, UsersRound } from 'lucide-react';
 import { FAQ } from '@site/src/components/FAQ';
 import { Name } from '@site/src/components/Name';
+import { extractRepository } from '@site/src/helpers/extract-repository';
+import { projects } from '@site/src/helpers/get-contents';
 import { randomize } from '@site/src/helpers/randomizer';
 import { search } from '@site/src/helpers/search';
 import { Maintainer } from './_maintainer';
+
+const publishedProjects = new Set(
+  projects().map(
+    ({ organization, repository }) => `${organization}/${repository}`
+  )
+);
+
+const isPublished = ({ repository: url }: ProjectOptions): boolean => {
+  const { organization, repository } = extractRepository(url);
+
+  return publishedProjects.has(`${organization}/${repository}`);
+};
 
 const loadMaintainers = (): MaintainerOptions[] => {
   const maintainers: MaintainerOptions[] = [];
@@ -44,12 +59,13 @@ const loadMaintainers = (): MaintainerOptions[] => {
 
     if (parts.length >= 2) {
       const username = parts[1];
-      const projectsData = context(key);
+      const projectsData: RawProject = context(key);
+      const visibleProjects = projectsData.projects.filter(isPublished);
 
-      if (projectsData && Array.isArray(projectsData.projects)) {
+      if (visibleProjects.length > 0) {
         maintainers.push({
           username,
-          projects: projectsData.projects,
+          projects: visibleProjects,
           info: maintainersInfos.get(username),
         });
       }

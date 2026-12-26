@@ -18,6 +18,12 @@ import {
   getCurrentDate,
   shouldUpdateFile,
 } from '@site/tools/helpers/dates.mjs';
+import { getHiddenReason } from '@site/tools/helpers/hidden-reason.mjs';
+import {
+  getProjectFile,
+  projectsPath,
+} from '@site/tools/helpers/published-projects.mjs';
+import { warn } from '@site/tools/helpers/warn.mjs';
 
 const require = createRequire(import.meta.url);
 const { extractRepository } =
@@ -38,13 +44,10 @@ const { processProject } = require('@site/src/helpers/generate-stats') as {
   ) => Promise<void>;
 };
 
-const projectsPath = 'static/assets/json/projects';
+const mainRegistry =
+  'https://raw.githubusercontent.com/wellwelwel/awesomeyou/main/static/maintainers';
 
-const getProjectFile = (url: string): string => {
-  const { organization, repository } = extractRepository(url);
-
-  return `${projectsPath}/${organization}/${repository}.json`;
-};
+const listGeneratedFiles = () => listFiles(projectsPath, { filter: /\.json$/ });
 
 const removeUnregisteredProjects = async (
   registeredProjects: ProjectOptions[]
@@ -52,12 +55,65 @@ const removeUnregisteredProjects = async (
   const registeredFiles = new Set(
     registeredProjects.map(({ repository }) => getProjectFile(repository))
   );
-  const generatedFiles = await listFiles(projectsPath, { filter: /\.json$/ });
+  const generatedFiles = await listGeneratedFiles();
   const unregisteredFiles = generatedFiles.filter(
     (file) => !registeredFiles.has(file)
   );
 
   await Promise.all(unregisteredFiles.map((file) => rm(file)));
+};
+
+const isRegisteredBy = async (
+  username: string,
+  file: string
+): Promise<boolean> => {
+  const response = await fetch(
+    `${mainRegistry}/${encodeURIComponent(username)}/projects.json`
+  );
+
+  if (!response.ok) return false;
+
+  const { projects }: RawProject = await response.json();
+
+  return projects.some(({ repository }) => getProjectFile(repository) === file);
+};
+
+const isRegisteredOnMain = async (
+  { maintainers }: ProcessedProject,
+  file: string
+): Promise<boolean> => {
+  if (env.GITHUB_REF === 'refs/heads/main') return true;
+
+  const registrations = await Promise.all(
+    maintainers.map(({ username }) => isRegisteredBy(username, file))
+  );
+
+  return registrations.includes(true);
+};
+
+const findHiddenProject = async (file: string) => {
+  const project: ProcessedProject = JSON.parse(await readFile(file, 'utf8'));
+  const reason = getHiddenReason(project.stats);
+
+  if (!reason || !(await isRegisteredOnMain(project, file))) return;
+
+  return {
+    file,
+    reason,
+    name: `${project.organization}/${project.repository}`,
+  };
+};
+
+const hideProjects = async (): Promise<void> => {
+  const generatedFiles = await listGeneratedFiles();
+  const results = await Promise.all(generatedFiles.map(findHiddenProject));
+  const hiddenProjects = results.filter((result) => result !== undefined);
+
+  await Promise.all(hiddenProjects.map(({ file }) => rm(file)));
+
+  hiddenProjects.forEach(({ name, reason }) =>
+    warn(`${name} não será exibido no site (${reason}).`)
+  );
 };
 
 const files = await listFiles('./static/maintainers/', {
@@ -147,13 +203,16 @@ for (const maintainer of maintainers) {
 
 const projects = [...mappedProjects.values()];
 
-for (const project of projects) {
-  const base = `${projectsPath}/${project.organization}`;
+await Promise.all(
+  projects.map(async (project) => {
+    const base = `${projectsPath}/${project.organization}`;
 
-  mkdir(base, { recursive: true }).then(() => {
-    writeFile(
+    await mkdir(base, { recursive: true });
+    await writeFile(
       `${base}/${project.repository}.json`,
       JSON.stringify(project, null, 0)
     );
-  });
-}
+  })
+);
+
+await hideProjects();
