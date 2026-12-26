@@ -10,7 +10,7 @@ import type {
   ProjectStats,
   RawProject,
 } from '@site/src/@types/projects';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { env } from 'node:process';
 import { listFiles, sleep } from 'poku';
@@ -38,6 +38,28 @@ const { processProject } = require('@site/src/helpers/generate-stats') as {
   ) => Promise<void>;
 };
 
+const projectsPath = 'static/assets/json/projects';
+
+const getProjectFile = (url: string): string => {
+  const { organization, repository } = extractRepository(url);
+
+  return `${projectsPath}/${organization}/${repository}.json`;
+};
+
+const removeUnregisteredProjects = async (
+  registeredProjects: ProjectOptions[]
+): Promise<void> => {
+  const registeredFiles = new Set(
+    registeredProjects.map(({ repository }) => getProjectFile(repository))
+  );
+  const generatedFiles = await listFiles(projectsPath, { filter: /\.json$/ });
+  const unregisteredFiles = generatedFiles.filter(
+    (file) => !registeredFiles.has(file)
+  );
+
+  await Promise.all(unregisteredFiles.map((file) => rm(file)));
+};
+
 const files = await listFiles('./static/maintainers/', {
   filter: /projects\.json/,
 });
@@ -57,6 +79,11 @@ const maintainers: { infos: MaintainerInfo; raw: RawProject }[] =
 
 const mappedProjects = new Map();
 
+await mkdir(projectsPath, { recursive: true });
+await removeUnregisteredProjects(
+  maintainers.flatMap(({ raw }) => raw.projects)
+);
+
 for (const maintainer of maintainers) {
   const { raw, infos } = maintainer;
 
@@ -64,7 +91,7 @@ for (const maintainer of maintainers) {
     const { organization, repository } = extractRepository(project.repository);
     const key = `${organization}/${repository}`;
     const currentDate = getCurrentDate();
-    const file = `static/assets/json/projects/${organization}/${repository}.json`;
+    const file = getProjectFile(project.repository);
 
     if (env.RESET_CACHE !== '1' && !(await shouldUpdateFile(file, 1))) continue;
 
@@ -120,10 +147,8 @@ for (const maintainer of maintainers) {
 
 const projects = [...mappedProjects.values()];
 
-mkdir('static/assets/json/projects', { recursive: true });
-
 for (const project of projects) {
-  const base = `static/assets/json/projects/${project.organization}`;
+  const base = `${projectsPath}/${project.organization}`;
 
   mkdir(base, { recursive: true }).then(() => {
     writeFile(
