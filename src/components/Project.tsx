@@ -145,7 +145,7 @@ export const Project: FC<ProcessedProject> = ({
           <SafeLink to={url} aria-label='Go to repository'>
             <h2>
               <img
-                src={`https://avatars.githubusercontent.com/${organization}?size=96`}
+                src={`https://github.com/${organization}.png?size=96`}
                 loading='lazy'
                 alt={`${projectName} profile avatar`}
               />

@@ -105,7 +105,7 @@ export const Maintainer: FC<Props> = ({ maintainer }) => {
             <SafeLink key={index} to={project.repository} className='project'>
               <span>
                 <img
-                  src={`https://avatars.githubusercontent.com/${organization}?size=40`}
+                  src={`https://github.com/${organization}.png?size=40`}
                   loading='lazy'
                   alt={`${maintainer.username} profile avatar`}
                 />

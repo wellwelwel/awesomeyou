@@ -221,7 +221,7 @@ export default (): ReactNode => {
                   >
                     <header>
                       <img
-                        src={`https://avatars.githubusercontent.com/${project.organization}?size=72`}
+                        src={`https://github.com/${project.organization}.png?size=72`}
                         loading='lazy'
                         alt={`${project.organization} profile avatar`}
                       />
