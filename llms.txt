@@ -62,13 +62,6 @@ Iniciativa que lista projetos open source incríveis criados e mantidos por dese
 👤 Ciro Spaciari
 🔖 Linguagem de Programação
 ---
-🆔 Corcel
-🐙 corcel/corcel
-🇧🇷 ✓
-🔖 Ferramentas
-💻 PHP
-✍️ Junior Grossi
----
 🆔 Devise
 🐙 heartcombo/devise
 🇧🇷 ✓
@@ -121,13 +114,6 @@ Iniciativa que lista projetos open source incríveis criados e mantidos por dese
 🔖 Linguagem de Programação
 ✍️ Victor Taelin
 ---
-🆔 Kita
-🐙 kitajs/kitajs
-🇧🇷 ✓
-🔖 Ferramentas e Plug-ins
-💻 TypeScript
-✍️ Arthur Fiorette
----
 🆔 Kodus
 🐙 kodustech/kodus-ai
 🇧🇷 ✓
@@ -155,13 +141,6 @@ Iniciativa que lista projetos open source incríveis criados e mantidos por dese
 🔖 DevOps e Performance
 💻 C
 ✍️ L. Pereira
----
-🆔 moclojer
-🐙 moclojer/moclojer
-🇧🇷 ✓
-🔖 Ferramentas e API
-💻 Clojure
-✍️ Avelino
 ---
 🆔 MySQL2
 🐙 sidorares/node-mysql2
@@ -231,13 +210,6 @@ Iniciativa que lista projetos open source incríveis criados e mantidos por dese
 🔖 Performance e Ferramentas
 💻 Python
 ✍️ Ciro Spaciari
----
-🆔 Splinter
-🐙 cobrateam/splinter
-🇧🇷 ✓
-🔖 Testes e Ferramentas
-💻 Python
-✍️ Andrews Medina
 ---
 🆔 tabnews.com.br
 🐙 filipedeschamps/tabnews.com.br
